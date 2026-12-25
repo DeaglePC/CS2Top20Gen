@@ -5,6 +5,15 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Plus, X } from "lucide-react";
 import { useI18n } from "@/i18n";
+import { hasMajorKeyword } from "@/components/PlayerCard/MajorMark";
+
+// 奖项行内的 Major 开关：显式 true/false 覆盖自动识别，未标记时按赛事名是否含 “Major” 自动识别
+const majorButtonClass = (active: boolean) =>
+  `h-8 shrink-0 rounded-md border px-2 text-[10px] font-bold tracking-wider transition-colors ${
+    active
+      ? "border-yellow-500 bg-yellow-500/15 text-yellow-400"
+      : "border-zinc-700 text-zinc-500 hover:border-yellow-500/50 hover:text-yellow-400"
+  }`;
 
 interface AwardsFormProps {
   mvpAwards: Award[];
@@ -41,6 +50,12 @@ export function AwardsForm({
     onMvpChange(updated);
   };
 
+  const updateMvpMajor = (index: number, isMajor: boolean) => {
+    const updated = [...mvpAwards];
+    updated[index] = { ...updated[index], isMajor };
+    onMvpChange(updated);
+  };
+
   const addEvpAward = () => {
     onEvpChange([...evpAwards, { type: "EVP", event: "", isGold: false }]);
   };
@@ -58,6 +73,12 @@ export function AwardsForm({
   const updateEvpGold = (index: number, isGold: boolean) => {
     const updated = [...evpAwards];
     updated[index] = { ...updated[index], isGold };
+    onEvpChange(updated);
+  };
+
+  const updateEvpMajor = (index: number, isMajor: boolean) => {
+    const updated = [...evpAwards];
+    updated[index] = { ...updated[index], isMajor };
     onEvpChange(updated);
   };
 
@@ -93,6 +114,15 @@ export function AwardsForm({
                 {t("form.gold")}
               </Label>
             </div>
+            <button
+              type="button"
+              aria-pressed={award.isMajor ?? hasMajorKeyword(award.event)}
+              title={t("form.majorTip")}
+              onClick={() => updateMvpMajor(index, !(award.isMajor ?? hasMajorKeyword(award.event)))}
+              className={majorButtonClass(award.isMajor ?? hasMajorKeyword(award.event))}
+            >
+              {t("form.major")}
+            </button>
             <Input
               value={award.event}
               onChange={(e) => updateMvpAward(index, e.target.value)}
@@ -143,6 +173,15 @@ export function AwardsForm({
                 {t("form.gold")}
               </Label>
             </div>
+            <button
+              type="button"
+              aria-pressed={award.isMajor ?? hasMajorKeyword(award.event)}
+              title={t("form.majorTip")}
+              onClick={() => updateEvpMajor(index, !(award.isMajor ?? hasMajorKeyword(award.event)))}
+              className={majorButtonClass(award.isMajor ?? hasMajorKeyword(award.event))}
+            >
+              {t("form.major")}
+            </button>
             <Input
               value={award.event}
               onChange={(e) => updateEvpAward(index, e.target.value)}

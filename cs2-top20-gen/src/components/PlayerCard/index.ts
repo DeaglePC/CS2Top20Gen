@@ -1,4 +1,5 @@
 export { PlayerCard } from "./PlayerCard";
+export { MajorMark, EventName } from "./MajorMark";
 export { CardHeader } from "./CardHeader";
 export { CardAwards } from "./CardAwards";
 export { CardAchievements } from "./CardAchievements";

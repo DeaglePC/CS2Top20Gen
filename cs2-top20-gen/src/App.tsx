@@ -54,17 +54,17 @@ function App() {
   return (
     <div className="min-h-screen bg-hltv-bg-dark">
       {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-hltv-bg-dark/95 backdrop-blur border-b border-gray-800">
-        <div className="container mx-auto px-4 py-3 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <h1 className="text-xl font-bold gold-gradient">
+      <header className="fixed top-0 left-0 right-0 z-50 h-16 overflow-x-auto overflow-y-hidden bg-hltv-bg-dark/95 backdrop-blur border-b border-gray-800">
+        <div className="container mx-auto px-4 py-3 flex h-full min-w-max items-center justify-between gap-6">
+          <div className="flex shrink-0 items-center gap-3">
+            <h1 className="text-xl font-bold whitespace-nowrap gold-gradient">
               {t("app.title")}
             </h1>
             <span className="text-xs text-gray-500 bg-hltv-bg-light px-2 py-1 rounded">
               {t("app.subtitle")}
             </span>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-3">
             <a
               href="https://github.com/DeaglePC/CS2Top20Gen"
               target="_blank"

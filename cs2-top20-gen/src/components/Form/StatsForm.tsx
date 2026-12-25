@@ -1,4 +1,4 @@
-import { PersonalStat } from "@/types/player";
+import { MAX_PERSONAL_STATS, PersonalStat } from "@/types/player";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
@@ -12,8 +12,10 @@ interface StatsFormProps {
 
 export function StatsForm({ stats, onChange }: StatsFormProps) {
   const { t } = useI18n();
+  const reachedLimit = stats.length >= MAX_PERSONAL_STATS;
 
   const addStat = () => {
+    if (reachedLimit) return;
     onChange([
       ...stats,
       { name: "", value: 0 },
@@ -34,16 +36,22 @@ export function StatsForm({ stats, onChange }: StatsFormProps) {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h3 className="text-lg font-semibold text-gold">{t("form.personalStats")}</h3>
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          onClick={addStat}
-          className="text-gold hover:text-yellow-400"
-        >
-          <Plus className="w-4 h-4 mr-1" />
-          {t("form.addStat")}
-        </Button>
+        <div className="flex items-center gap-2">
+          <span className="text-xs text-gray-500">
+            {stats.length}/{MAX_PERSONAL_STATS}
+          </span>
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={addStat}
+            disabled={reachedLimit}
+            className="text-gold hover:text-yellow-400"
+          >
+            <Plus className="w-4 h-4 mr-1" />
+            {t("form.addStat")}
+          </Button>
+        </div>
       </div>
 
       <div className="space-y-4">
@@ -65,7 +73,7 @@ export function StatsForm({ stats, onChange }: StatsFormProps) {
               </Button>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-3 gap-3">
               <div className="space-y-1">
                 <Label className="text-xs">{t("form.statName")}</Label>
                 <Input
@@ -88,6 +96,24 @@ export function StatsForm({ stats, onChange }: StatsFormProps) {
                   className="h-8 text-sm"
                 />
               </div>
+              <div className="space-y-1">
+                <Label className="text-xs">{t("form.statAverage")}</Label>
+                <Input
+                  type="number"
+                  step="0.01"
+                  value={stat.average ?? ""}
+                  onChange={(e) => {
+                    const parsed = parseFloat(e.target.value);
+                    updateStat(
+                      index,
+                      "average",
+                      Number.isFinite(parsed) && parsed > 0 ? parsed : 0
+                    );
+                  }}
+                  placeholder={t("form.statAveragePlaceholder")}
+                  className="h-8 text-sm"
+                />
+              </div>
             </div>
           </div>
         ))}
@@ -96,6 +122,24 @@ export function StatsForm({ stats, onChange }: StatsFormProps) {
       {stats.length === 0 && (
         <p className="text-sm text-gray-500 text-center py-4">
           {t("form.noStats")}
+        </p>
+      )}
+
+      <Button
+        type="button"
+        variant="outline"
+        size="sm"
+        onClick={addStat}
+        disabled={reachedLimit}
+        className="w-full border-dashed border-gold/40 text-gold hover:border-gold hover:bg-gold/10 hover:text-yellow-400"
+      >
+        <Plus className="w-4 h-4 mr-1" />
+        {t("form.addStat")}
+      </Button>
+
+      {reachedLimit && (
+        <p className="text-xs text-amber-400/80 text-center">
+          {t("form.statLimit")}
         </p>
       )}
     </div>

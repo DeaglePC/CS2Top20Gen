@@ -52,6 +52,8 @@ export const locales: Record<Locale, Record<string, string>> = {
     "form.evpAwards": "EVP Awards",
     "form.add": "添加",
     "form.gold": "金色",
+    "form.major": "MAJOR",
+    "form.majorTip": "在卡片上显示金色 Major 字标（赛事名含 Major 时自动开启）",
     "form.eventPlaceholder": "赛事名称，如: PGL Major",
     "form.noMvp": "暂无 MVP 奖项",
     "form.noEvp": "暂无 EVP 奖项",
@@ -74,7 +76,10 @@ export const locales: Record<Locale, Record<string, string>> = {
     "form.statName": "名称",
     "form.statNamePlaceholder": "如: KPR",
     "form.statValue": "数值",
-    "form.noStats": "暂无数据统计，点击上方按钮添加",
+    "form.statAverage": "平均值",
+    "form.statAveragePlaceholder": "默认",
+    "form.noStats": "暂无数据统计，点击下方按钮添加",
+    "form.statLimit": "已达到数据项上限，删除一项后可继续添加",
 
     // Notable Stats Form
     "form.notableStats": "详细数据统计",
@@ -138,6 +143,8 @@ export const locales: Record<Locale, Record<string, string>> = {
     "form.evpAwards": "EVP Awards",
     "form.add": "Add",
     "form.gold": "Gold",
+    "form.major": "MAJOR",
+    "form.majorTip": "Show the gold Major wordmark on the card (enabled automatically when the event name contains \"Major\")",
     "form.eventPlaceholder": "Event name, e.g. PGL Major",
     "form.noMvp": "No MVP awards",
     "form.noEvp": "No EVP awards",
@@ -160,7 +167,10 @@ export const locales: Record<Locale, Record<string, string>> = {
     "form.statName": "Name",
     "form.statNamePlaceholder": "e.g. KPR",
     "form.statValue": "Value",
-    "form.noStats": "No stats yet, click button above to add",
+    "form.statAverage": "Average",
+    "form.statAveragePlaceholder": "Default",
+    "form.noStats": "No stats yet, click the button below to add",
+    "form.statLimit": "Stat limit reached. Remove one item to add another.",
 
     // Notable Stats Form
     "form.notableStats": "Notable Stats",
