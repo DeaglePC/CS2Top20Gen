@@ -1,6 +1,6 @@
 import { forwardRef, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { MAX_PERSONAL_STATS, PlayerData, countryFlags } from "@/types/player";
-import { EventName, isMajorEvent, splitMajorSuffix } from "./MajorMark";
+import { EventName, isMajorEvent, splitMajorSuffix, majorMarkHeight, majorMarkWidth } from "./MajorMark";
 
 interface PlayerCardProps {
   data: PlayerData;
@@ -71,8 +71,8 @@ function AchievementColumn({
     const majorMarks = Array.from(el.querySelectorAll<SVGSVGElement>('svg[aria-label="Major"]'));
     const applySize = (size: number) => {
       el.style.fontSize = `${size}px`;
-      const markHeight = Math.round(size * 1.09 * 10) / 10;
-      const markWidth = (markHeight * 68) / 24;
+      const markHeight = majorMarkHeight(size);
+      const markWidth = majorMarkWidth(markHeight);
       for (const mark of majorMarks) {
         mark.setAttribute("height", String(markHeight));
         mark.setAttribute("width", String(markWidth));
@@ -90,8 +90,8 @@ function AchievementColumn({
     setFontSize((prev) => (prev === size ? prev : size));
   }, [contentKey, maxHeight, fontsVersion]);
 
-  // Major 字标随当前字号等比缩放（沿用原先 11px 字号配 12px 字标的比例）
-  const markHeight = Math.round(fontSize * 1.09 * 10) / 10;
+  // Major 字标随当前字号等比缩放
+  const markHeight = majorMarkHeight(fontSize);
 
   return (
     <div
@@ -292,8 +292,8 @@ export const PlayerCard = forwardRef<HTMLDivElement, PlayerCardProps>(({ data },
   // 所有 ≤4 条的面板共用一个字号，过长时从 13px 逐 0.5px 缩小，保证单行不溢出且两栏字体一致。
   type AwardLike = { event: string; isMajor?: boolean | null };
   const measureAwardNameWidth = (award: AwardLike, fontSize: number): number => {
-    const markHeight = Math.round(fontSize * 1.09 * 10) / 10;
-    const markWidth = (markHeight * 68) / 24;
+    const markHeight = majorMarkHeight(fontSize);
+    const markWidth = majorMarkWidth(markHeight);
     if (!isMajorEvent(award.event, award.isMajor)) {
       return measureInterWidth(award.event, fontSize);
     }
@@ -324,7 +324,7 @@ export const PlayerCard = forwardRef<HTMLDivElement, PlayerCardProps>(({ data },
   }
   const awardLineHeight = Math.round(awardFontSize * AWARD_LINE_HEIGHT_RATIO);
   const awardBarHeight = Math.max(10, Math.round(awardFontSize * 1.08));
-  const awardMarkHeight = Math.round(awardFontSize * 1.09 * 10) / 10;
+  const awardMarkHeight = majorMarkHeight(awardFontSize);
 
   // 超过 4 条的双列布局：同样按实际名称宽度（含 Major 字标）收缩字号，
   // 避免加粗后长赛事名在窄列中折行、撑高面板并压到下方成就标题。
@@ -342,7 +342,7 @@ export const PlayerCard = forwardRef<HTMLDivElement, PlayerCardProps>(({ data },
     awardCompactFont = Math.max(AWARD_COMPACT_MIN_FONT, awardCompactFont - 0.5);
   }
   const awardCompactLineHeight = Math.round(awardCompactFont * AWARD_LINE_HEIGHT_RATIO);
-  const awardCompactMarkHeight = Math.round(awardCompactFont * 1.09 * 10) / 10;
+  const awardCompactMarkHeight = majorMarkHeight(awardCompactFont);
 
   // 按实际填写顺序渲染个人数据；名称留空的待填项不显示。
   const personalStats = data.personalStats

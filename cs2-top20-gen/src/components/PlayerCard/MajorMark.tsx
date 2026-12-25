@@ -1,5 +1,14 @@
 import type { CSSProperties } from "react";
 
+// 字标高度相对字号的比例（原为 1.09），调大后更醒目；宽度按 viewBox 等比计算。
+export const MAJOR_MARK_RATIO = 1.32;
+export const MAJOR_MARK_VIEW_WIDTH = 82;
+export const MAJOR_MARK_VIEW_HEIGHT = 26;
+export const majorMarkHeight = (fontSize: number) =>
+  Math.round(fontSize * MAJOR_MARK_RATIO * 10) / 10;
+export const majorMarkWidth = (height: number) =>
+  (height * MAJOR_MARK_VIEW_WIDTH) / MAJOR_MARK_VIEW_HEIGHT;
+
 /**
  * Major 赛事字标：金色衬线斜体「Major」，两侧带圆点，参照 HLTV 赛事页的 Major 标识样式。
  * 使用内联 SVG 文本（而非 background-clip: text），保证 html-to-image 导出 PNG 时一致渲染。
@@ -11,10 +20,10 @@ export function MajorMark({
   height?: number;
   style?: CSSProperties;
 }) {
-  const width = (height * 68) / 24;
+  const width = majorMarkWidth(height);
   return (
     <svg
-      viewBox="0 0 68 24"
+      viewBox={`0 0 ${MAJOR_MARK_VIEW_WIDTH} ${MAJOR_MARK_VIEW_HEIGHT}`}
       width={width}
       height={height}
       role="img"
@@ -23,25 +32,29 @@ export function MajorMark({
     >
       <defs>
         <linearGradient id="major-mark-gold" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#fffbe2" />
-          <stop offset="38%" stopColor="#ffe8a6" />
-          <stop offset="72%" stopColor="#f8d170" />
-          <stop offset="100%" stopColor="#eaba52" />
+          <stop offset="0%" stopColor="#fffdf0" />
+          <stop offset="28%" stopColor="#fff0b8" />
+          <stop offset="60%" stopColor="#ffd76a" />
+          <stop offset="100%" stopColor="#f5b12f" />
         </linearGradient>
       </defs>
-      <circle cx="3" cy="17" r="2.1" fill="url(#major-mark-gold)" />
+      <circle cx="3.2" cy="18.6" r="2.4" fill="url(#major-mark-gold)" stroke="#3a2408" strokeWidth={0.8} />
       <text
         x="5.5"
-        y="19.5"
+        y="21"
         fontFamily="'Playfair Display', Georgia, 'Times New Roman', serif"
         fontStyle="italic"
         fontWeight={900}
-        fontSize={20}
+        fontSize={24}
         fill="url(#major-mark-gold)"
+        stroke="#3a2408"
+        strokeWidth={1.15}
+        strokeLinejoin="round"
+        paintOrder="stroke"
       >
         Major
       </text>
-      <circle cx="65.3" cy="6.6" r="2.1" fill="url(#major-mark-gold)" />
+      <circle cx="77.2" cy="7" r="2.4" fill="url(#major-mark-gold)" stroke="#3a2408" strokeWidth={0.8} />
     </svg>
   );
 }
@@ -89,7 +102,7 @@ export function EventName({
   const mark = (
     <MajorMark
       height={markHeight}
-      style={{ marginLeft: text ? 3 : 0, verticalAlign: "-0.12em", transform: "translateY(0.06em)" }}
+      style={{ marginLeft: text ? 4 : 0, verticalAlign: "-0.14em", transform: "translateY(0.05em)" }}
     />
   );
   if (lastSpace <= 0) {
