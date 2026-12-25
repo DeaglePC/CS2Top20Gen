@@ -9,10 +9,15 @@ export interface PlayerBasicInfo {
   year: number;
 }
 
+// 个人数据统计最多可添加的条目数（卡片布局上限）
+export const MAX_PERSONAL_STATS = 10;
+
 // 个人数据统计项
 export interface PersonalStat {
   name: string;
   value: number;
+  // 柱状图基准值（平均值）：数值等于该值时柱长抵达 AVERAGE 竖线；留空则回退到内置基准或自身数值
+  average?: number;
   maxValue?: number;
 }
 
@@ -21,12 +26,15 @@ export interface Award {
   type: "MVP" | "EVP";
   event: string;
   isGold?: boolean; // 是否显示金色竖线
+  isMajor?: boolean; // 是否为 Major 赛事（显示金色 Major 字标）；留空则按赛事名是否含 “Major” 自动识别
 }
 
 // 战队成就
 export interface TeamAchievement {
   place: "1ST" | "2ND" | "3RD";
   events: string[];
+  // 与 events 按下标对齐的 Major 标记：true/false 为手动指定，缺省或 null 按赛事名自动识别
+  majorEvents?: (boolean | null | undefined)[];
 }
 
 // 详细数据统计项
